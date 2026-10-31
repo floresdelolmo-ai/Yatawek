@@ -144,7 +144,13 @@ body {
 
 /* Proyectos */
 .projects-section { padding: 40px 0; }
-.projects-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 40px; margin-top: 50px; justify-content: center; }
+.projects-grid { 
+    display: grid; 
+    grid-template-columns: repeat(auto-fit, minmax(340px, 380px)); 
+    gap: 40px; 
+    margin-top: 50px; 
+    justify-content: center; 
+}
 
 .project-card {
     background: rgba(255, 255, 255, 0.03); border-radius: 20px; padding: 40px; text-align: center;
@@ -220,6 +226,33 @@ body {
     color: #000 !important; 
     box-shadow: 0 0 15px rgba(0, 255, 135, 0.5) !important; 
 }
+
+/* 🤖 TEMA BI-CODE COPILOT (PÚRPURA IA NEÓN) */
+.project-card-copilot {
+    border-top: 4px solid #C084FC !important;
+    background: linear-gradient(145deg, rgba(192, 132, 252, 0.10), rgba(0, 0, 0, 0.45)) !important;
+}
+.project-card-copilot:hover { 
+    box-shadow: 0 20px 40px rgba(192, 132, 252, 0.20) !important; 
+}
+.title-copilot { 
+    color: #C084FC !important; 
+}
+
+.btn-demo-copilot {
+    border-radius: 8px; 
+    text-decoration: none; 
+    font-weight: 600; 
+    transition: all 0.3s;
+    background: rgba(192, 132, 252, 0.12) !important; 
+    color: #C084FC !important; 
+    border: 1px solid #C084FC !important;
+}
+.btn-demo-copilot:hover { 
+    background: #C084FC !important; 
+    color: #000 !important; 
+    box-shadow: 0 0 15px rgba(192, 132, 252, 0.6) !important; 
+}
 /* ========================================================== */
 
 .project-icon { font-size: 3rem; margin-bottom: 20px; }
@@ -235,8 +268,8 @@ body {
 .btn-repo:hover { background: white; color: black; }
 
 .tech-stack-icons { display: flex; gap: 15px; justify-content: center; margin-top: 20px; }
-.tech-tooltip img { width: 28px; transition: transform 0.2s; }
-.tech-tooltip:hover img { transform: scale(1.2); }
+.tech-tooltip img, .tech-tooltip svg { width: 28px; transition: transform 0.2s; }
+.tech-tooltip:hover img, .tech-tooltip:hover svg { transform: scale(1.2); }
 
 /* Secciones */
 .section { display: none; animation: fadeIn 0.5s ease; }
