@@ -1,40 +1,223 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es" data-theme="dark">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Demo | Yatawek</title>
-    
-    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMzIiIGhlaWdodD0iMzIiIHZpZXdCb3g9IjAgMCAzMiAzMiIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPHJlY3Qgd2lkdGg9IjMyIiBoZWlnaHQ9IjMyIiByeD0iOCIgZmlsbD0iIzBhMGEwYSIvPgo8ZyBvcGFjaXR5PSIwLjkiPgo8cmVjdCB4PSI2IiB5PSI2IiB3aWR0aD0iNCIgaGVpZ2h0PSI0IiByeD0iMiIgZmlsbD0iIzAwZmZmZiIvPgo8cmVjdCB4PSIxMiIgeT0iNiIgd2lkdGg9IjQiIGhlaWdodD0iNCIgcng9IjIiIGZpbGw9IiMwODkxYjIiLz4KPHJlY3QgeD0iMTgiIHk9IjYiIHdpZHRoPSI0IiBoZWlnaHQ9IjQiIHJ4PSIyIiBmaWxsPSIjMDBmZmZmIi8+CjxyZWN0IHg9IjI0IiB5PSI2IiB3aWR0aD0iNCIgaGVpZ2h0PSI0IiByeD0iMiIgZmlsbD0iIzA4OTFiMiIvPgo8cmVjdCB4PSI2IiB5PSIxMiIgd2lkdGg9IjQiIGhlaWdodD0iNCIgcng9IjIiIGZpbGw9IiMwODkxYjIiLz4KPHJlY3QgeD0iMTIiIHk9IjEyIiB3aWR0aD0iNCIgaGVpZ2h0PSI0IiByeD0iMiIgZmlsbD0iIzAwZmZmZiIvPgo8cmVjdCB4PSIxOCIgeT0iMTIiIHdpZHRoPSI0IiBoZWlnaHQ9IjQiIHJ4PSIyIiBmaWxsPSIjMDg5MWIyIi8+CjxyZWN0IHg9IjI0IiB5PSIxMiIgd2lkdGg9IjQiIGhlaWdodD0iNCIgcng9IjIiIGZpbGw9IiMwMGZmZmYiLz4KPC9nPgo8dGV4dCB4PSIxNiIgeT0iMjYiIGZvbnQtZmFtaWx5PSJQb3BwaW5zLCBzYW5zLXNlcmlmIiBmb250LXNpemU9IjE0IiBmb250LXdlaWdodD0iOTAwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmaWxsPSIjMDBmZjg4Ij5ZPC90ZXh0Pgo8L3N2Zz4K">
-    
+
+    <!-- Favicon nuevo de la tecla mecánica ያ_ -->
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='2' y='2' width='28' height='28' rx='4' fill='%230b1120' stroke='%23334155' stroke-width='2'/%3E%3Crect x='6' y='5' width='20' height='19' rx='2' fill='%23161f30' stroke='%2300e5ff' stroke-width='1.5'/%3E%3Ctext x='16' y='15.5' text-anchor='middle' dominant-baseline='central' font-family='Noto Sans Ethiopic,Kefa,Ebrima,sans-serif' font-size='11' font-weight='700' fill='%2300ff88'%3E%E1%8B%AB_%3C/text%3E%3Cline x1='10' y1='27' x2='22' y2='27' stroke='%2300e5ff' stroke-width='1.5'/%3E%3C/svg%3E">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Noto+Sans+Ethiopic:wght@700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+
     <style>
-        body { margin: 0; background-color: #0a0a0a; display: flex; justify-content: center; align-items: center; height: 100vh; }
-        video { max-width: 95%; max-height: 95vh; border-radius: 8px; box-shadow: 0 0 30px rgba(0, 255, 255, 0.15); outline: none; }
-        .error-msg { color: #00ffff; font-family: 'Outfit', sans-serif; text-align: center; }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        :root,
+        [data-theme="dark"] {
+            --bg: #070b12;
+            --bg-grid: rgba(148, 163, 184, 0.04);
+            --surface: #0d1420;
+            --border-steel: #2e3c50;
+            --text: #e2e8f0;
+            --text-muted: #94a3b8;
+            --accent-cyan: #00e5ff;
+            --accent-emerald: #00ff88;
+            --shadow-solid: #000000;
+        }
+
+        [data-theme="light"] {
+            --bg: #f1f5f9;
+            --bg-grid: rgba(15, 23, 42, 0.05);
+            --surface: #ffffff;
+            --border-steel: #94a3b8;
+            --text: #0f172a;
+            --text-muted: #334155;
+            --accent-cyan: #0369a1;
+            --accent-emerald: #047857;
+            --shadow-solid: #0f172a;
+        }
+
+        body {
+            min-height: 100vh;
+            background-color: var(--bg);
+            background-image:
+                linear-gradient(to right, var(--bg-grid) 1px, transparent 1px),
+                linear-gradient(to bottom, var(--bg-grid) 1px, transparent 1px);
+            background-size: 36px 36px;
+            color: var(--text);
+            font-family: 'Space Grotesk', system-ui, sans-serif;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .topbar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            padding: 12px 20px;
+            background: var(--surface);
+            border-bottom: 1px solid var(--border-steel);
+        }
+
+        .brand-row {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            min-width: 0;
+        }
+
+        .key-chip {
+            width: 28px;
+            height: 28px;
+            flex-shrink: 0;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            border: 1px solid var(--accent-cyan);
+            border-radius: 3px;
+            background: #0b1120;
+            color: #00ff88;
+            font-family: 'Noto Sans Ethiopic', 'Kefa', 'Ebrima', sans-serif;
+            font-size: 0.72rem;
+            font-weight: 700;
+        }
+
+        .title-text {
+            font-family: 'JetBrains Mono', ui-monospace, monospace;
+            font-size: 0.85rem;
+            font-weight: 700;
+            letter-spacing: 0.04em;
+            color: var(--text);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .title-prefix {
+            color: var(--accent-emerald);
+        }
+
+        .back-btn {
+            flex-shrink: 0;
+            font-family: 'JetBrains Mono', ui-monospace, monospace;
+            font-size: 0.74rem;
+            font-weight: 700;
+            color: var(--text);
+            text-decoration: none;
+            padding: 7px 12px;
+            border: 1px solid var(--border-steel);
+            border-radius: 2px;
+            background: var(--bg);
+            box-shadow: 2px 2px 0 var(--shadow-solid);
+            transition: transform 100ms ease, border-color 120ms ease, color 120ms ease;
+        }
+
+        .back-btn:hover {
+            border-color: var(--accent-cyan);
+            color: var(--accent-cyan);
+            transform: translate(-1px, -1px);
+        }
+
+        .stage {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        video {
+            max-width: 100%;
+            max-height: calc(100vh - 104px);
+            background: #000000;
+            border: 1px solid var(--border-steel);
+            border-radius: 2px;
+            box-shadow: 4px 4px 0 var(--shadow-solid);
+            outline: none;
+        }
+
+        .error-box {
+            max-width: 520px;
+            padding: 20px 24px;
+            background: var(--surface);
+            border: 1px solid var(--border-steel);
+            border-left: 3px solid var(--accent-cyan);
+            font-family: 'JetBrains Mono', ui-monospace, monospace;
+            font-size: 0.86rem;
+            color: var(--text-muted);
+            text-align: center;
+        }
     </style>
 </head>
 <body>
 
-    <video id="videoPlayer" controls muted autoplay playsinline></video>
+    <header class="topbar">
+        <div class="brand-row">
+            <span class="key-chip" aria-hidden="true">ያ_</span>
+            <span class="title-text"><span class="title-prefix">VIDEO DEMO // </span><span id="demoTitle">Yatawek</span></span>
+        </div>
+        <a href="index.html" class="back-btn" id="backBtn">← YATAWEK</a>
+    </header>
+
+    <main class="stage" id="stage">
+        <video id="videoPlayer" controls muted autoplay playsinline preload="metadata"></video>
+    </main>
 
     <script>
-        // 1. Leemos la URL (Ej: video.html?file=video.mov&title=Taxi)
-        const params = new URLSearchParams(window.location.search);
-        const videoFile = params.get('file');
-        const projectTitle = params.get('title');
+        (function () {
+            let theme = 'dark';
+            let lang = 'es';
+            try {
+                theme = localStorage.getItem('yatawek_theme') === 'light' ? 'light' : 'dark';
+                lang = localStorage.getItem('yatawek_lang') === 'en' ? 'en' : 'es';
+            } catch (_) {}
 
-        // 2. Si le pasamos un título, lo ponemos en la pestaña
-        if (projectTitle) {
-            document.title = `Demo: ${projectTitle} | Yatawek`;
-        }
+            document.documentElement.setAttribute('data-theme', theme);
+            document.documentElement.lang = lang;
 
-        // 3. Si le pasamos un vídeo, se lo inyectamos al reproductor
-        if (videoFile) {
-            document.getElementById('videoPlayer').src = videoFile;
-        } else {
-            // Si alguien entra sin enlace, le mostramos un error elegante
-            document.body.innerHTML = '<h2 class="error-msg">⚠️ No se especificó ningún vídeo a reproducir.</h2>';
-        }
+            const backBtn = document.getElementById('backBtn');
+            backBtn.textContent = lang === 'en' ? '← PORTFOLIO' : '← PORTFOLIO';
+
+            const params = new URLSearchParams(window.location.search);
+            const videoFile = params.get('file');
+            const projectTitle = params.get('title');
+
+            const titleEl = document.getElementById('demoTitle');
+            const stage = document.getElementById('stage');
+            const player = document.getElementById('videoPlayer');
+
+            if (projectTitle) {
+                document.title = `Demo: ${projectTitle} | Yatawek`;
+                titleEl.textContent = projectTitle;
+            }
+
+            function showError(msg) {
+                const box = document.createElement('div');
+                box.className = 'error-box';
+                box.textContent = msg;
+                stage.innerHTML = '';
+                stage.appendChild(box);
+            }
+
+            const isSafeRelative = videoFile && !/^[a-zA-Z][a-zA-Z\d+.-]*:/.test(videoFile.trim()) && !videoFile.trim().startsWith('//');
+
+            if (isSafeRelative) {
+                player.addEventListener('error', () => {
+                    showError(lang === 'en'
+                        ? '[ERROR] Could not load the requested video file.'
+                        : '[ERROR] No se pudo cargar el archivo de vídeo solicitado.');
+                });
+                player.src = videoFile.trim();
+            } else {
+                showError(lang === 'en'
+                    ? '[ERROR] No valid video source was specified.'
+                    : '[ERROR] No se especificó ningún vídeo válido para reproducir.');
+            }
+        })();
     </script>
 </body>
 </html>

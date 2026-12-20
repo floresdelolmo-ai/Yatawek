@@ -1,315 +1,298 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es" data-theme="dark">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Yatawek</title>
-    
-    <!-- FAVICON MINIMALISTA (SOLO PUNTITOS DE DATOS) -->
-    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230a0a0a' stroke='%2300ffff' stroke-width='1.5' stroke-opacity='0.4'/%3E%3Ccircle cx='9' cy='11' r='2.5' fill='%2300ffff'/%3E%3Ccircle cx='16' cy='11' r='2.5' fill='%230891b2'/%3E%3Ccircle cx='23' cy='11' r='2.5' fill='%2300ffff'/%3E%3Ccircle cx='9' cy='21' r='2.5' fill='%230891b2'/%3E%3Ccircle cx='16' cy='21' r='2.5' fill='%2300ff88'/%3E%3Ccircle cx='23' cy='21' r='2.5' fill='%230891b2'/%3E%3C/svg%3E">
-    
-    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <title>Yatawek — Data &amp; BI + AI Engineering</title>
+    <meta name="description" content="Yatawek — Portfolio técnico de José Manuel Flores. Business Intelligence en el día a día (SQL Server, Power BI, Azure Data Factory) e ingeniería de datos e IA aplicada en proyectos end-to-end (Microsoft Fabric, Gemini, Claude, MCP, RAG, LLMOps).">
+
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='2' y='2' width='28' height='28' rx='4' fill='%230b1120' stroke='%23334155' stroke-width='2'/%3E%3Crect x='6' y='5' width='20' height='19' rx='2' fill='%23161f30' stroke='%2300e5ff' stroke-width='1.5'/%3E%3Ctext x='16' y='15.5' text-anchor='middle' dominant-baseline='central' font-family='Noto Sans Ethiopic,Kefa,Ebrima,sans-serif' font-size='11' font-weight='700' fill='%2300ff88'%3E%E1%8B%AB_%3C/text%3E%3Cline x1='10' y1='27' x2='22' y2='27' stroke='%2300e5ff' stroke-width='1.5'/%3E%3C/svg%3E">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Noto+Sans+Ethiopic:wght@700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+
     <link rel="stylesheet" href="css/styles.css">
 </head>
 <body>
-    
+
     <header class="header">
         <div class="header-content">
-            <div class="logo-header" onclick="showHome()">
-                <div class="data-dots-header">
-                    <div class="dot-header"></div><div class="dot-header"></div>
-                    <div class="dot-header"></div><div class="dot-header"></div>
-                    <div class="dot-header"></div><div class="dot-header"></div>
-                    <div class="dot-header"></div><div class="dot-header"></div>
-                </div>
-                <div class="logo-text">
-                    <span class="y-letter">Y</span><span class="rest-letters">atawek</span>
-                </div>
-            </div>
-            
-            <div class="nav-container">
-                <nav>
-                    <ul class="nav">
-                        <li class="nav-item"><a class="nav-link active" onclick="showHome()">Proyectos</a></li>
-                        <li class="nav-item"><a class="nav-link" onclick="showSection('whoami')">Sobre mí</a></li>
-                        <li class="nav-item"><a class="nav-link" onclick="scrollToContact()">Contacto</a></li>
+            <button type="button" class="logo-btn" id="headerKeyBtn" aria-label="Yatawek — Inicio">
+                <svg class="key-svg key-svg-sm" viewBox="0 0 80 76" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                    <g class="key-base">
+                        <polygon points="8,42 40,58 40,68 8,52" fill="var(--key-base-left)" stroke="var(--border-steel)" stroke-width="1.3" stroke-linejoin="round"/>
+                        <polygon points="40,58 72,42 72,52 40,68" fill="var(--key-base-right)" stroke="var(--border-steel)" stroke-width="1.3" stroke-linejoin="round"/>
+                        <polygon points="40,26 72,42 40,58 8,42" fill="var(--key-base-top)" stroke="var(--border-steel)" stroke-width="1.3" stroke-linejoin="round"/>
+                        <polygon points="40,29.5 65,42 40,54.5 15,42" fill="var(--key-well)" stroke="var(--key-well-stroke)" stroke-width="1" stroke-linejoin="round"/>
+                        <polygon class="key-glow" points="40,29.5 65,42 40,54.5 15,42" fill="none" stroke="var(--accent-emerald)" stroke-width="1.4" stroke-linejoin="round"/>
+                        <line class="key-led" x1="48" y1="60.5" x2="64" y2="52.5" stroke="var(--accent-cyan)" stroke-width="2" stroke-linecap="round"/>
+                    </g>
+                    <g class="key-cap">
+                        <polygon points="17,37 40,48.5 40,30.5 23,22" fill="var(--key-cap-left)" stroke="var(--border-steel)" stroke-width="1.3" stroke-linejoin="round"/>
+                        <polygon points="40,48.5 63,37 57,22 40,30.5" fill="var(--key-cap-right)" stroke="var(--border-steel)" stroke-width="1.3" stroke-linejoin="round"/>
+                        <polygon points="40,13.5 57,22 40,30.5 23,22" fill="var(--key-cap-top)" stroke="var(--accent-cyan)" stroke-width="1.3" stroke-linejoin="round"/>
+                        <g transform="translate(40,22) matrix(0.85,-0.425,0.85,0.425,0,0)">
+                            <text x="0" y="1" text-anchor="middle" dominant-baseline="central" font-family="'Noto Sans Ethiopic','Kefa','Ebrima','Nyala',sans-serif" font-size="13.5" font-weight="700" fill="var(--accent-emerald)">ያ_</text>
+                        </g>
+                    </g>
+                </svg>
+                <span class="wordmark">YATAWEK</span>
+            </button>
+
+            <div class="header-right">
+                <nav aria-label="Navegación principal">
+                    <ul class="nav" id="mainNav">
+                        <li><a href="#home" class="nav-link active" data-section="home" data-i18n="nav.projects">Proyectos</a></li>
+                        <li><a href="#whoami" class="nav-link" data-section="whoami" data-i18n="nav.about">Sobre mí</a></li>
+                        <li><a href="#contacto" class="nav-link" data-section="contacto" data-i18n="nav.contact">Contacto</a></li>
                     </ul>
                 </nav>
-            </div>
-            
-            <div class="hamburger" onclick="toggleMenu()">
-                <span></span><span></span><span></span>
+
+                <div class="controls-bar">
+                    <button type="button" class="ctrl-btn" id="langToggle" aria-label="Cambiar idioma">[ES]</button>
+                    <button type="button" class="ctrl-btn" id="soundToggle" aria-label="Activar o silenciar sonido">[SND: ON]</button>
+                    <button type="button" class="ctrl-btn ctrl-icon-btn" id="themeToggle" aria-label="Cambiar tema claro u oscuro">☀</button>
+                </div>
+
+                <button type="button" class="hamburger" id="hamburgerBtn" aria-label="Menú" aria-expanded="false">
+                    <span></span><span></span><span></span>
+                </button>
             </div>
         </div>
     </header>
 
     <main class="main-content">
-        
-        <div id="home" class="section active">
-            
-            <div class="welcome-section" style="margin-top: -40px; margin-bottom: 20px;">
-                <div class="container">
-                    <h1 class="welcome-title">
-                        <span class="letter" data-delay="0">B</span>
-                        <span class="letter" data-delay="100">i</span>
-                        <span class="letter" data-delay="200">e</span>
-                        <span class="letter" data-delay="300">n</span>
-                        <span class="letter" data-delay="400">v</span>
-                        <span class="letter" data-delay="500">e</span>
-                        <span class="letter" data-delay="600">n</span>
-                        <span class="letter" data-delay="700">i</span>
-                        <span class="letter" data-delay="800">d</span>
-                        <span class="letter" data-delay="900">@</span>
-                    </h1>
-                    <p class="welcome-subtitle">
-                        <span class="subtitle-text" style="font-size: 1.5rem;">Data & BI Developer | Explorando el Ecosistema Modern Data Stack & IA ⚡</span>
+
+        <!-- VISTA 1: HOME -->
+        <section id="home" class="section active">
+            <div class="container">
+
+                <div class="hero">
+                    <div class="hero-copy">
+                        <div class="console-tag" data-i18n="hero.tag">[DATA &amp; BI DEVELOPER // AI ENGINEERING LAB]</div>
+                        <h1 class="hero-title" data-i18n-html="hero.title">
+                            Data &amp; BI Developer.<br>
+                            <span class="accent-cyan">De SQL y Power BI a Fabric e IA.</span>
+                        </h1>
+                        <p class="hero-subtitle" data-i18n="hero.subtitle">
+                            Trabajo en un equipo de BI diseñando modelos, procesos ETL e informes con SQL Server, Power BI, Azure Data Factory y DBeaver. En paralelo construyo proyectos end-to-end con Microsoft Fabric, Gemini, Claude, MCP, RAG y LLMOps.
+                        </p>
+
+                        <div class="hero-actions">
+                            <a href="#projects" class="btn-brutal btn-primary" data-i18n="hero.ctaProjects">Ver proyectos →</a>
+                            <a href="https://github.com/floresdelolmo-ai" target="_blank" rel="noopener noreferrer" class="btn-brutal btn-secondary">[GITHUB]</a>
+                            <a href="https://www.linkedin.com/in/floresdelolmo/" target="_blank" rel="noopener noreferrer" class="btn-brutal btn-secondary">[LINKEDIN]</a>
+                        </div>
+
+                        <div class="hero-stack-strip" aria-label="Stacks">
+                            <div class="stack-row">
+                                <span class="stack-label" data-i18n="hero.dailyLabel">DÍA A DÍA //</span>
+                                <span class="badge">[SQL SERVER]</span>
+                                <span class="badge">[POWER BI]</span>
+                                <span class="badge">[AZURE DATA FACTORY]</span>
+                                <span class="badge">[DBEAVER]</span>
+                            </div>
+                            <div class="stack-row">
+                                <span class="stack-label" data-i18n="hero.labLabel">LAB PROPIO //</span>
+                                <span class="badge">[FABRIC]</span>
+                                <span class="badge">[GEMINI]</span>
+                                <span class="badge">[CLAUDE]</span>
+                                <span class="badge">[MCP]</span>
+                                <span class="badge">[RAG]</span>
+                                <span class="badge">[LLMOPS]</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="hero-key-panel">
+                        <button type="button" class="hero-key-btn" id="heroKeyBtn" aria-label="Probar tecla mecánica Yatawek">
+                            <svg class="key-svg key-svg-lg" viewBox="0 0 80 76" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                                <g class="key-base">
+                                    <polygon points="8,42 40,58 40,68 8,52" fill="var(--key-base-left)" stroke="var(--border-steel)" stroke-width="1.2" stroke-linejoin="round"/>
+                                    <polygon points="40,58 72,42 72,52 40,68" fill="var(--key-base-right)" stroke="var(--border-steel)" stroke-width="1.2" stroke-linejoin="round"/>
+                                    <polygon points="40,26 72,42 40,58 8,42" fill="var(--key-base-top)" stroke="var(--border-steel)" stroke-width="1.2" stroke-linejoin="round"/>
+                                    <polygon points="40,29.5 65,42 40,54.5 15,42" fill="var(--key-well)" stroke="var(--key-well-stroke)" stroke-width="1" stroke-linejoin="round"/>
+                                    <polygon class="key-glow" points="40,29.5 65,42 40,54.5 15,42" fill="none" stroke="var(--accent-emerald)" stroke-width="1.3" stroke-linejoin="round"/>
+                                    <line class="key-led" x1="48" y1="60.5" x2="64" y2="52.5" stroke="var(--accent-cyan)" stroke-width="2" stroke-linecap="round"/>
+                                </g>
+                                <g class="key-cap">
+                                    <polygon points="17,37 40,48.5 40,30.5 23,22" fill="var(--key-cap-left)" stroke="var(--border-steel)" stroke-width="1.2" stroke-linejoin="round"/>
+                                    <polygon points="40,48.5 63,37 57,22 40,30.5" fill="var(--key-cap-right)" stroke="var(--border-steel)" stroke-width="1.2" stroke-linejoin="round"/>
+                                    <polygon points="40,13.5 57,22 40,30.5 23,22" fill="var(--key-cap-top)" stroke="var(--accent-cyan)" stroke-width="1.2" stroke-linejoin="round"/>
+                                    <g transform="translate(40,22) matrix(0.85,-0.425,0.85,0.425,0,0)">
+                                        <text x="0" y="1" text-anchor="middle" dominant-baseline="central" font-family="'Noto Sans Ethiopic','Kefa','Ebrima','Nyala',sans-serif" font-size="13.5" font-weight="700" fill="var(--accent-emerald)">ያ_</text>
+                                    </g>
+                                </g>
+                            </svg>
+                            <span class="hero-key-caption" data-i18n="hero.keyHint">[PULSA ያ_ · TEST SWITCH]</span>
+                        </button>
+                    </div>
+                </div>
+
+                <div id="projects" class="projects-section">
+                    <div class="section-bar">
+                        <h2 class="section-heading" data-i18n="projects.heading">// PROYECTOS [05]</h2>
+                        <span class="section-meta" data-i18n="projects.meta">ORDENADOS POR PUBLICACIÓN</span>
+                    </div>
+
+                    <div class="projects-grid" id="projectsGrid"></div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- VISTA 2: CASO DE ESTUDIO -->
+        <section id="case-study" class="section">
+            <div class="container">
+                <div class="case-topbar">
+                    <a href="#home" class="btn-brutal btn-secondary btn-sm" data-i18n="case.back">← Volver a proyectos</a>
+                    <button type="button" class="btn-brutal btn-secondary btn-sm" id="copyLinkBtn" data-i18n="case.copyLink">[COPIAR ENLACE]</button>
+                </div>
+
+                <div id="caseStudyContent"></div>
+            </div>
+        </section>
+
+        <!-- VISTA 3: SOBRE MÍ -->
+        <section id="whoami" class="section">
+            <div class="container">
+                <div class="section-bar">
+                    <h2 class="section-heading" data-i18n="about.heading">// SOBRE MÍ</h2>
+                    <span class="section-meta">JOSÉ MANUEL FLORES</span>
+                </div>
+
+                <div class="about-grid">
+                    <article class="panel about-main">
+                        <p class="about-lead" data-i18n="about.lead">
+                            Desarrollo Power BI y flujos SQL/ETL en el día a día; ingeniería de datos e IA aplicada en proyectos end-to-end.
+                        </p>
+                        <p class="about-text" data-i18n="about.p1">
+                            Formo parte de un equipo de Business Intelligence en consultora tecnológica diseñando y manteniendo modelos de datos, procesos ETL y cuadros de mando sobre SQL Server, Power BI, Azure Data Factory y DBeaver.
+                        </p>
+
+                        <ul class="decision-list about-highlights">
+                            <li data-i18n="about.h1">Modelado dimensional (estrella/constelación), optimización T-SQL y medidas DAX para KPIs de entrega y calidad (Lead Time, Defect Density, Process Yield, Rework y Deadlines) en metodologías tradicionales y Agile (Scrum y Kanban).</li>
+                            <li data-i18n="about.h2">Construcción y mantenimiento de flujos ETL en Azure Data Factory y validación de calidad de datos entre capas.</li>
+                            <li data-i18n="about.h3">Resolución de incidencias, revisión de entregables y evolución continua de modelos e informes junto a negocio.</li>
+                        </ul>
+
+                        <p class="about-text" data-i18n="about.p2">
+                            En mi portfolio personal desarrollo proyectos end-to-end con Microsoft Fabric, Gemini, Claude, MCP, RAG y LLMOps para profundizar en arquitectura moderna de datos, observabilidad y gobernanza.
+                        </p>
+
+                        <div class="about-meta-badges">
+                            <span class="badge" data-i18n="about.roleTarget">[BI &amp; DATA DEVELOPER]</span>
+                        </div>
+
+                        <div class="about-actions">
+                            <a href="https://www.linkedin.com/in/floresdelolmo/" target="_blank" rel="noopener noreferrer" class="btn-brutal btn-primary" data-i18n="about.cvLinkedin">CV y trayectoria en LinkedIn →</a>
+                            <a href="https://github.com/floresdelolmo-ai" target="_blank" rel="noopener noreferrer" class="btn-brutal btn-secondary">[GITHUB]</a>
+                        </div>
+                    </article>
+
+                    <div class="about-side">
+                        <article class="panel stack-panel">
+                            <div class="panel-header" data-i18n="about.dailyTitle">01 // ENTORNO DIARIO (BI)</div>
+                            <p class="panel-note" data-i18n="about.dailyDesc">Tecnologías con las que trabajo habitualmente en producción.</p>
+                            <div class="badge-list">
+                                <span class="badge">[SQL SERVER]</span>
+                                <span class="badge">[POWER BI]</span>
+                                <span class="badge">[AZURE DATA FACTORY]</span>
+                                <span class="badge">[DBEAVER]</span>
+                                <span class="badge">[T-SQL / DAX]</span>
+                                <span class="badge">[SSAS TABULAR]</span>
+                            </div>
+                        </article>
+
+                        <article class="panel stack-panel">
+                            <div class="panel-header" data-i18n="about.labTitle">02 // PROYECTOS PERSONALES (LAB)</div>
+                            <p class="panel-note" data-i18n="about.labDesc">No uso Fabric en mi trabajo diario; lo exploro en proyectos end-to-end propios.</p>
+                            <div class="badge-list">
+                                <span class="badge">[MICROSOFT FABRIC]</span>
+                                <span class="badge">[PYSPARK]</span>
+                                <span class="badge">[DIRECT LAKE]</span>
+                                <span class="badge">[GEMINI]</span>
+                                <span class="badge">[CLAUDE]</span>
+                                <span class="badge">[MCP]</span>
+                                <span class="badge">[RAG / LLMOPS]</span>
+                            </div>
+                        </article>
+                    </div>
+                </div>
+
+                <article class="panel certs-panel">
+                    <div class="certs-header">
+                        <div class="panel-header" data-i18n="about.certsTitle">03 // CERTIFICACIONES [09]</div>
+                        <span class="section-meta" data-i18n="about.certsHint">CLIC EN CADA INSIGNIA PARA VERIFICAR</span>
+                    </div>
+                    <div id="certsGrid"></div>
+                </article>
+
+                <article class="panel etymology-panel">
+                    <div class="panel-header" data-i18n="about.etyTitle">¿Qué significa "Yatawek"?</div>
+                    <p class="about-text" data-i18n-html="about.etyBody">
+                        <strong>Yatawek</strong> nace del interés por los datos y el conocimiento compartido. Proviene de la palabra amhárica <span class="highlight-emerald">"ያታውቃል"</span> (Yatawek'al: él/ella sabe). La tecla mecánica con el glifo <strong>ያ_</strong> resume esa idea: conocimiento técnico accesible con una pulsación.
                     </p>
-                </div>
+                </article>
             </div>
+        </section>
 
-            <section class="projects-section" style="padding-top: 0;">
-                <div class="container">
-                    <!-- CONTENEDOR DE TARJETAS (Grid) -->
-                    <div class="projects-grid" style="justify-content: center; margin-top: 20px;">
-                        
-                        <!-- ========================================== -->
-                        <!-- PROYECTO 1: NYC TAXI ANALYTICS (AMARILLO)  -->
-                        <!-- ========================================== -->
-                        <div class="project-card project-card-taxi compact-card" style="max-width: 380px; margin: 0 auto; cursor: default;">
-                            
-                            <div class="project-icon" style="font-size: 2.5rem; margin-bottom: 10px;">🚕🗽</div>
-                            
-                            <h3 class="project-title title-taxi" style="font-size: 1.2rem; margin-bottom: 10px;">NYC Taxi Analytics</h3>
-                            
-                            <p class="project-description" style="font-size: 0.85rem; margin-bottom: 15px; line-height: 1.5;">
-                                Plataforma analítica End-to-End con datos reales de taxis de Nueva York.<br><br>
-                                🎯 <strong>Objetivo:</strong> Data Modeling (Star Schema), PySpark y UX Accesible.
-                            </p>
-                            
-                            <div class="project-actions" style="margin-top: 15px; margin-bottom: 15px; display: flex; gap: 15px; justify-content: center;">
-                                <a href="https://github.com/floresdelolmo-ai/NYC-Taxi-Analytics" target="_blank" class="btn-repo" style="padding: 8px 15px; font-size: 0.85rem; display: flex; align-items: center; gap: 6px;">
-                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"></path></svg>
-                                    Código
-                                </a>
-                                
-                                <a href="video.html?file=assets/img/demo_taxi.mp4&title=NYC Taxi Analytics" target="_blank" class="btn-demo-taxi" style="padding: 8px 15px; font-size: 0.85rem; display: flex; align-items: center; gap: 6px;">
-                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
-                                    Ver Demo
-                                </a>
-                            </div>
+        <!-- VISTA 4: CONTACTO -->
+        <section id="contacto" class="section">
+            <div class="container">
+                <div class="section-bar">
+                    <h2 class="section-heading" data-i18n="contact.heading">// CONTACTO</h2>
+                    <span class="section-meta" data-i18n="contact.meta">RESPUESTA DIRECTA</span>
+                </div>
 
-                            <div class="tech-stack-icons" style="display: flex; gap: 20px; justify-content: center; border-top: 1px solid rgba(255,255,255,0.1); padding-top: 20px; align-items: center;">
-                                <div class="tech-tooltip" title="Microsoft Fabric" style="display: flex; align-items: center;">
-                                    <img src="assets/logos/microsoft_fabric.png" alt="Fabric" style="width: 30px; height: 30px; object-fit: contain;">
-                                </div>
-                                <div class="tech-tooltip" title="Python / PySpark" style="display: flex; align-items: center;">
-                                    <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/python/python-original.svg" alt="Python" style="width: 30px; height: 30px;">
-                                </div>
-                                <div class="tech-tooltip" title="Power BI" style="display: flex; align-items: center;">
-                                    <img src="https://upload.wikimedia.org/wikipedia/commons/c/cf/New_Power_BI_Logo.svg" alt="Power BI" style="width: 30px; height: 30px;">
-                                </div>
-                                <div class="tech-tooltip" title="GitHub" style="display: flex; align-items: center;">
-                                    <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/github/github-original.svg" alt="GitHub" style="filter: invert(1); width: 30px; height: 30px;">
-                                </div>
-                            </div>
-                        </div> 
-
-                        <!-- ========================================== -->
-                        <!-- PROYECTO 2: NOC COLD CHAIN (AZUL HIELO)    -->
-                        <!-- ========================================== -->
-                        <div class="project-card project-card-cold compact-card" style="max-width: 380px; margin: 0 auto; cursor: default;">
-                            
-                            <div class="project-icon" style="font-size: 2.5rem; margin-bottom: 10px;">🚚❄️</div>
-                            
-                            <h3 class="project-title title-cold" style="font-size: 1.2rem; margin-bottom: 10px;">NOC: Cold Chain Intelligence</h3>
-                            
-                            <p class="project-description" style="font-size: 0.85rem; margin-bottom: 15px; line-height: 1.5;">
-                                Motor de streaming IoT en tiempo real para el control térmico de flotas. Ingesta de sub-segundo, análisis de series temporales y visualización táctica.<br><br>
-                                🎯 <strong>Objetivo:</strong> Real-Time Streaming (Eventstream), Análisis de Series Temporales (KQL) y Dashboards Tácticos.
-                            </p>
-                            
-                            <div class="project-actions" style="margin-top: 15px; margin-bottom: 15px; display: flex; gap: 15px; justify-content: center;">
-                                <a href="https://github.com/floresdelolmo-ai/NOC-Cold-Chain-Intelligence" target="_blank" class="btn-repo" style="padding: 8px 15px; font-size: 0.85rem; display: flex; align-items: center; gap: 6px;">
-                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"></path></svg>
-                                    Código
-                                </a>
-                                <a href="video.html?file=assets/img/demo_cold.mp4&title=NOC Cold Chain Intelligence" target="_blank" class="btn-demo-cold" style="padding: 8px 15px; font-size: 0.85rem; display: flex; align-items: center; gap: 6px;">
-                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
-                                    Ver Demo
-                                </a>
-                            </div>
-
-                            <div class="tech-stack-icons" style="display: flex; gap: 20px; justify-content: center; border-top: 1px solid rgba(255,255,255,0.1); padding-top: 20px; align-items: center;">
-                                <div class="tech-tooltip" title="Microsoft Fabric" style="display: flex; align-items: center;">
-                                    <img src="assets/logos/microsoft_fabric.png" alt="Fabric" style="width: 30px; height: 30px; object-fit: contain;">
-                                </div>
-                                <div class="tech-tooltip" title="Python (IoT Simulator)" style="display: flex; align-items: center;">
-                                    <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/python/python-original.svg" alt="Python" style="width: 30px; height: 30px;">
-                                </div>
-                                <div class="tech-tooltip" title="KQL / Azure Data Explorer" style="display: flex; align-items: center;">
-                                    <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/azure/azure-original.svg" alt="KQL" style="width: 30px; height: 30px;">
-                                </div>
-                                <div class="tech-tooltip" title="GitHub" style="display: flex; align-items: center;">
-                                    <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/github/github-original.svg" alt="GitHub" style="filter: invert(1); width: 30px; height: 30px;">
-                                </div>
-                            </div>
+                <div class="panel contact-panel">
+                    <div class="contact-top">
+                        <span class="console-tag">[EMAIL]</span>
+                        <div class="contact-email-row">
+                            <a href="mailto:jfloresdelolmo@gmail.com" class="contact-email">jfloresdelolmo@gmail.com</a>
+                            <button type="button" class="ctrl-btn" id="copyEmailBtn" data-i18n="contact.copy">[COPIAR]</button>
                         </div>
-                        
-                        <!-- ========================================== -->
-                        <!-- PROYECTO 3: CRÓNICAS DE LA COPA (VERDE CANCHA) -->
-                        <!-- ========================================== -->
-                        <div class="project-card project-card-worldcup compact-card" style="max-width: 380px; margin: 0 auto; cursor: default;">
-                            
-                            <div class="project-icon" style="font-size: 2.5rem; margin-bottom: 10px;">🏆⚽</div>
-                            
-                            <h3 class="project-title title-worldcup" style="font-size: 1.2rem; margin-bottom: 10px;">Crónicas de la Copa</h3>
-                            
-                            <p class="project-description" style="font-size: 0.85rem; margin-bottom: 15px; line-height: 1.5;">
-                                Análisis interactivo de la historia de la Copa del Mundo (hasta 2026) desarrollado íntegramente con IA.<br><br>
-                                🎯 <strong>Objetivo:</strong> Automatización de flujos con MCP, asistencia con Claude AI y visualización en Power BI.
-                            </p>
-                            
-                            <div class="project-actions" style="margin-top: 15px; margin-bottom: 15px; display: flex; gap: 15px; justify-content: center;">
-                                <a href="https://github.com/floresdelolmo-ai/Cronicas-de-la-Copa" target="_blank" class="btn-repo" style="padding: 8px 15px; font-size: 0.85rem; display: flex; align-items: center; gap: 6px;">
-                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"></path></svg>
-                                    Código
-                                </a>
-                                <a href="video.html?file=assets/img/demo_worldcup.mp4&title=Crónicas de la Copa" target="_blank" class="btn-demo-worldcup" style="padding: 8px 15px; font-size: 0.85rem; display: flex; align-items: center; gap: 6px;">
-                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
-                                    Ver Demo
-                                </a>
-                            </div>
+                    </div>
 
-                            <div class="tech-stack-icons" style="display: flex; gap: 20px; justify-content: center; border-top: 1px solid rgba(255,255,255,0.1); padding-top: 20px; align-items: center;">
-                                <div class="tech-tooltip" title="Power BI" style="display: flex; align-items: center;">
-                                    <img src="https://upload.wikimedia.org/wikipedia/commons/c/cf/New_Power_BI_Logo.svg" alt="Power BI" style="width: 30px; height: 30px;">
-                                </div>
-                                <div class="tech-tooltip" title="Claude AI" style="display: flex; align-items: center;">
-                                    <img src="assets/logos/claude-logo.svg" alt="Claude AI" style="width: 30px; height: 30px; object-fit: contain;">
-                                </div>
-                                <div class="tech-tooltip" title="MCP (Model Context Protocol)" style="display: flex; align-items: center;">
-                                    <img src="assets/logos/mcp.png" alt="MCP" style="width: 30px; height: 30px; object-fit: contain;">
-                                </div>
-                                <div class="tech-tooltip" title="GitHub" style="display: flex; align-items: center;">
-                                    <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/github/github-original.svg" alt="GitHub" style="filter: invert(1); width: 30px; height: 30px;">
-                                </div>
-                            </div>
+                    <form id="contactForm" class="contact-form" action="https://formspree.io/f/mqedpggd" method="POST">
+                        <div class="form-group">
+                            <label for="name" data-i18n="contact.nameLabel">NOMBRE</label>
+                            <input type="text" id="name" name="name" data-i18n-placeholder="contact.namePh" placeholder="Tu nombre" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="email" data-i18n="contact.emailLabel">EMAIL</label>
+                            <input type="email" id="email" name="email" data-i18n-placeholder="contact.emailPh" placeholder="tu@email.com" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="message" data-i18n="contact.msgLabel">MENSAJE</label>
+                            <textarea id="message" name="message" rows="5" data-i18n-placeholder="contact.msgPh" placeholder="Cuéntame en qué te puedo ayudar..." required></textarea>
                         </div>
 
-                        <!-- ========================================== -->
-                        <!-- PROYECTO 4: BI-CODE COPILOT (PÚRPURA IA)   -->
-                        <!-- ========================================== -->
-                        <div class="project-card project-card-copilot compact-card" style="max-width: 380px; margin: 0 auto; cursor: default; position: relative;">
-                            
-                            <!-- ETIQUETA DE NUEVO -->
-                            <span style="position: absolute; top: 15px; right: 15px; background: rgba(192, 132, 252, 0.2); color: #C084FC; border: 1px solid #C084FC; font-size: 0.7rem; font-weight: 700; padding: 3px 8px; border-radius: 20px; text-transform: uppercase; letter-spacing: 0.05em;">Nuevo</span>
-
-                            <div class="project-icon" style="font-size: 2.5rem; margin-bottom: 10px;">🤖📄</div>
-                            
-                            <h3 class="project-title title-copilot" style="font-size: 1.2rem; margin-bottom: 10px;">BI-Code Copilot</h3>
-                            
-                            <p class="project-description" style="font-size: 0.85rem; margin-bottom: 15px; line-height: 1.5;">
-                                Orquestador en lote con IA para auditar, optimizar y documentar código SQL y DAX, compilando informes técnicos en PDF.<br><br>
-                                🎯 <strong>Objetivo:</strong> Diagnóstico de motores (VertiPaq / SQL Server), Refactorización DRY y Gobernanza Automatizada.
-                            </p>
-                            
-                            <div class="project-actions" style="margin-top: 15px; margin-bottom: 15px; display: flex; gap: 15px; justify-content: center;">
-                                <a href="https://github.com/floresdelolmo-ai/bi-code-copilot" target="_blank" class="btn-repo" style="padding: 8px 15px; font-size: 0.85rem; display: flex; align-items: center; gap: 6px;">
-                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"></path></svg>
-                                    Código
-                                </a>
-                                <a href="video.html?file=assets/img/demo_copilot.mp4&title=BI-Code Copilot" target="_blank" class="btn-demo-copilot" style="padding: 8px 15px; font-size: 0.85rem; display: flex; align-items: center; gap: 6px;">
-                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
-                                    Ver Demo
-                                </a>
-                            </div>
-
-                            <!-- 5 ICONOS DEL STACK -->
-                            <div class="tech-stack-icons" style="display: flex; gap: 16px; justify-content: center; border-top: 1px solid rgba(255,255,255,0.1); padding-top: 20px; align-items: center;">
-                                <div class="tech-tooltip" title="Python 3.13 & ReportLab" style="display: flex; align-items: center;">
-                                    <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/python/python-original.svg" alt="Python" style="width: 28px; height: 28px;">
-                                </div>
-                                <div class="tech-tooltip" title="Google Gemini AI" style="display: flex; align-items: center;">
-                                    <img src="assets/logos/Google_Gemini.png" alt="Google Gemini" style="width: 28px; height: 28px; object-fit: contain;">
-                                </div>
-                                <div class="tech-tooltip" title="Power BI / DAX (VertiPaq)" style="display: flex; align-items: center;">
-                                    <img src="https://upload.wikimedia.org/wikipedia/commons/c/cf/New_Power_BI_Logo.svg" alt="Power BI" style="width: 28px; height: 28px;">
-                                </div>
-                                <div class="tech-tooltip" title="SQL Server / T-SQL" style="display: flex; align-items: center;">
-                                    <img src="assets/logos/Microsoft_SQL_Server.png" alt="SQL Server" style="width: 28px; height: 28px; object-fit: contain;">
-                                </div>
-                                <div class="tech-tooltip" title="GitHub" style="display: flex; align-items: center;">
-                                    <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/github/github-original.svg" alt="GitHub" style="filter: invert(1); width: 28px; height: 28px;">
-                                </div>
-                            </div>
-                        </div>
-
-                    </div>
-                </div>
-            </section>
-        </div>
-
-        <div id="whoami" class="section">
-            <div class="container" style="display: flex; flex-direction: column; justify-content: center; min-height: 75vh;">
-                <div class="profile-photo" style="display: none;">
-                    <div class="profile-placeholder">👤</div>
-                </div>
-                
-                <div class="section-content" style="padding: 25px 40px;">
-                    <h2 style="margin-bottom: 10px;">Sobre mí</h2>
-                    <p class="lead" style="font-size: 1.2rem; color: #00ffff; margin-bottom: 15px;">
-                        <strong>Construyendo mi camino en el mundo de los datos.</strong>
-                    </p>
-                    <p style="margin-bottom: 0;">Soy José Manuel Flores, un <strong>Data & BI Developer</strong> apasionado por entender el "por qué" detrás de los datos.</p>
-                    
-                    <div style="margin-top: 25px;">
-                        <a href="https://www.linkedin.com/in/floresdelolmo/" target="_blank" class="cv-download-btn">
-                            <svg style="width: 18px; height: 18px; vertical-align: middle; margin-right: 8px; fill: currentColor;" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg>
-                            Conectar en LinkedIn
-                        </a>
-                    </div>
-                </div>
-                
-                <div class="yatawek-explanation">
-                    <h3>¿Qué significa "Yatawek"?</h3>
-                    <p><strong>Yatawek</strong> es un proyecto que nace de la pasión por los datos y el conocimiento compartido. Inspirado en la palabra amhárica <span class="highlight">"ያታውቃል"</span> (Yatawek'al: él/ella sabe).</p>
+                        <button type="submit" class="btn-brutal btn-primary form-submit" id="contactSubmitBtn" data-i18n="contact.send">Enviar mensaje →</button>
+                        <div id="formStatus" class="form-status" role="status" aria-live="polite"></div>
+                    </form>
                 </div>
             </div>
-        </div>
-
-        <div id="contacto" class="section">
-            <div class="container" style="display: flex; flex-direction: column; justify-content: center; min-height: 75vh;">
-                <div class="contact-section">
-                    <h2>Contacto</h2>
-                    <div class="contact-info">
-                        <p class="email" style="color: #00ff88; font-size: 1.4rem; font-weight: bold;">jfloresdelolmo@gmail.com</p>
-                    </div>
-                    <div class="contact-form">
-                        <form id="contactForm" action="https://formspree.io/f/mqedpggd" method="POST">
-                            <div class="form-group">
-                                <input type="text" id="name" name="name" placeholder="Tu nombre" required>
-                            </div>
-                            <div class="form-group">
-                                <input type="email" id="email" name="email" placeholder="Tu email" required>
-                            </div>
-                            <div class="form-group">
-                                <textarea id="message" name="message" placeholder="Tu mensaje..." rows="5" required></textarea>
-                            </div>
-                            <button type="submit" class="submit-btn">Enviar Mensaje</button>
-                        </form>
-                    </div>
-                </div>
-            </div>
-        </div>
+        </section>
 
     </main>
 
     <footer class="footer">
         <div class="footer-content">
-            <div class="copyright">&copy; 2026 <span class="author">Yatawek</span></div>
+            <span>&copy; 2026 <strong class="footer-brand">YATAWEK</strong></span>
+            <span class="footer-sep">·</span>
+            <span data-i18n="footer.role">DATA &amp; BI + AI ENGINEERING</span>
+            <span class="footer-sep">·</span>
+            <a href="https://github.com/floresdelolmo-ai" target="_blank" rel="noopener noreferrer">[GITHUB]</a>
+            <span class="footer-sep">·</span>
+            <a href="https://www.linkedin.com/in/floresdelolmo/" target="_blank" rel="noopener noreferrer">[LINKEDIN]</a>
         </div>
     </footer>
 
+    <script src="js/i18n.js"></script>
+    <script src="js/data.js"></script>
+    <script src="js/sop-demo.js"></script>
     <script src="js/script.js"></script>
 </body>
 </html>
